@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRS Sports</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#130408;
+color:white;
+font-family:Tahoma,Arial;
+}
+header{
+background:linear-gradient(135deg,#790014,#210008);
+padding:15px;
+display:flex;
+align-items:center;
+gap:12px;
+border-bottom:2px solid #e8b844;
+}
+.logo{
+width:55px;height:55px;border-radius:50%;
+border:3px solid #e8b844;object-fit:cover;
+}
+.title{color:#ffd166;font-size:21px;font-weight:bold}
+.sub{font-size:10px;color:#ddd;margin-top:5px}
+.language{
+margin-right:auto;
+background:#250710;
+color:#ffd166;
+border:1px solid #e8b844;
+padding:9px;
+border-radius:9px;
+}
+.container{padding:15px;padding-bottom:90px}
+.page{display:none}
+.page.active{display:block}
+.card{
+background:linear-gradient(145deg,#390d18,#1c080e);
+border:1px solid #874329;
+border-radius:16px;
+padding:17px;
+margin-bottom:15px;
+}
+h2{color:#ffd166;font-size:19px}
+button{
+background:linear-gradient(135deg,#b60020,#65000d);
+color:white;
+border:1px solid #e8b844;
+border-radius:10px;
+padding:12px;
+font-weight:bold;
+cursor:pointer;
+}
+input{
+width:100%;
+padding:13px;
+margin:8px 0;
+border-radius:9px;
+border:1px solid #a56b36;
+background:#210a10;
+color:white;
+font-size:15px;
+}
+.balance{font-size:27px;color:#ffd166;font-weight:bold}
+.muted{color:#c5aeb2;font-size:12px}
+.match{
+background:#290a13;
+border:1px solid #713020;
+border-radius:13px;
+padding:15px;
+margin-bottom:13px;
+}
+.options{display:flex;gap:5px;margin-top:12px}
+.options button{flex:1;font-size:11px;padding:10px 3px}
+.options button.selected{
+background:#ffd166;color:#210009;
+}
+nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#250710;
+border-top:1px solid #d5a12b;
+display:flex;
+justify-content:space-around;
+padding:10px 2px;
+z-index:10;
+}
+nav button{
+background:transparent;
+border:0;
+color:white;
+font-size:11px;
+padding:8px 5px;
+}
+nav button.active{color:#ffd166}
+.history-item{
+background:#290a13;
+padding:12px;
+border-radius:10px;
+margin:9px 0;
+border:1px solid #713020;
+}
+.badge{
+color:#ffd166;
+font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img class="logo" src="prs-logo.png" alt="PRS">
+<div>
+<div class="title">PRS Sports</div>
+<div class="sub">SPORTS • FOOTBALL • BNB</div>
+</div>
+
+<select class="language" id="language" onchange="changeLanguage(this.value)">
+<option value="fa">🇮🇷 فارسی</option>
+<option value="en">🇬🇧 English</option>
+<option value="ar">🇸🇦 العربية</option>
+</select>
+</header>
+
+<div class="container">
+
+<section id="home" class="page active">
+<div class="card">
+<h2 data-t="welcome">به دنیای فوتبال خوش آمدید 👑</h2>
+<p data-t="welcomeText">مسابقات فوتبال را دنبال کن و پیش‌بینی کن.</p>
+<button onclick="showPage('matches')" data-t="seeMatches">مشاهده مسابقات ⚽</button>
+</div>
+
+<div class="card">
+<h2 data-t="yourPoints">امتیاز حساب شما</h2>
+<div class="balance" id="homePoints">250</div>
+<p class="muted" data-t="virtualPoints">امتیاز مجازی</p>
+</div>
+
+<div class="card">
+<h2 data-t="features">امکانات برنامه</h2>
+<p data-t="f1">⚽ پیش‌بینی فوتبال</p>
+<p data-t="f2">🏆 جدول برترین‌ها</p>
+<p data-t="f3">👤 حساب کاربری</p>
+<p data-t="f4">🌍 سه زبان مختلف</p>
+</div>
+</section>
+
+<section id="matches" class="page">
+<h2 data-t="matchesTitle">⚽ مسابقات فوتبال</h2>
+
+<div class="match">
+<h3>بارسلونا 🆚 رئال مادرید</h3>
+<p class="muted" data-t="laliga">لالیگا اسپانیا</p>
+<div class="options">
+<button onclick="predict(this,'بارسلونا')">بارسلونا</button>
+<button onclick="predict(this,'مساوی')" data-t="draw">مساوی</button>
+<button onclick="predict(this,'رئال مادرید')">رئال مادرید</button>
+</div>
+</div>
+
+<div class="match">
+<h3>منچسترسیتی 🆚 آرسنال</h3>
+<p class="muted" data-t="premier">لیگ برتر انگلیس</p>
+<div class="options">
+<button onclick="predict(this,'منچسترسیتی')">منچسترسیتی</button>
+<button onclick="predict(this,'مساوی')" data-t="draw">مساوی</button>
+<button onclick="predict(this,'آرسنال')">آرسنال</button>
+</div>
+</div>
+
+<div class="match">
+<h3>بایرن مونیخ 🆚 دورتموند</h3>
+<p class="muted" data-t="bundesliga">بوندسلیگا آلمان</p>
+<div class="options">
+<button onclick="predict(this,'بایرن مونیخ')">بایرن</button>
+<button onclick="predict(this,'مساوی')" data-t="draw">مساوی</button>
+<button onclick="predict(this,'دورتموند')">دورتموند</button>
+</div>
+</div>
+
+<div class="match">
+<h3>استقلال 🆚 پرسپولیس</h3>
+<p class="muted" data-t="iranLeague">لیگ برتر ایران</p>
+<div class="options">
+<button onclick="predict(this,'استقلال')">استقلال</button>
+<button onclick="predict(this,'مساوی')" data-t="draw">مساوی</button>
+<button onclick="predict(this,'پرسپولیس')">پرسپولیس</button>
+</div>
+</div>
+
+<p class="muted" data-t="demoNotice">
+این مسابقات نمونه هستند. پیش‌بینی‌ها فقط برای سرگرمی و با امتیاز مجازی هستند.
+</p>
+</section>
+
+<section id="ranking" class="page">
+<h2 data-t="rankingTitle">🏆 رتبه‌بندی</h2>
+<div class="card">
+<h3>🥇 PRS_FAN</h3>
+<p>1280 <span data-t="points">امتیاز</span></p>
+</div>
+<div class="card">
+<h3>🥈 GoalMaster</h3>
+<p>1150 <span data-t="points">امتیاز</span></p>
+</div>
+<div class="card">
+<h3>🥉 BlueLion</h3>
+<p>980 <span data-t="points">امتیاز</span></p>
+</div>
+<div class="card">
+<h3 id="rankingName">Abolfazl</h3>
+<p><span id="rankingPoints">250</span> <span data-t="points">امتیاز</span></p>
+</div>
+<p class="muted" data-t="rankingDemo">رتبه‌بندی فعلاً نمونه است.</p>
+</section>
+
+<section id="account" class="page">
+<div class="card">
+<h2 data-t="accountTitle">👤 حساب کاربری</h2>
+<p data-t="yourName">نام شما:</p>
+<input id="username" placeholder="نام خود را وارد کنید">
+<button onclick="saveProfile()" data-t="saveName">ذخیره نام</button>
+<p class="muted" id="profileMessage"></p>
+</div>
+
+<div class="card">
+<h2 data-t="walletTitle">💰 کیف پول BNB Chain</h2>
+<p data-t="walletStatus">وضعیت: متصل نشده</p>
+<button disabled data-t="walletDisabled">اتصال کیف پول در نسخه بعدی</button>
+<p class="muted" data-t="walletNotice">
+هرگز عبارت بازیابی یا کلید خصوصی کیف پول را در برنامه وارد نکنید.
+</p>
+</div>
+
+<div class="card">
+<h2 data-t="prsBalance">موجودی PRS</h2>
+<div class="balance">0 PRS</div>
+<p class="muted" data-t="realBalance">موجودی واقعی هنوز متصل نشده است.</p>
+</div>
+
+<div class="card">
+<h2 data-t="historyTitle">📜 تاریخچه پیش‌بینی‌ها</h2>
+<div id="history"></div>
+<button onclick="clearHistory()" data-t="clearHistory">پاک کردن تاریخچه</button>
+</div>
+</section>
+
+</div>
+
+<nav>
+<button class="active" onclick="showPage('home',this)" data-t="home">🏠 خانه</button>
+<button onclick="showPage('matches',this)" data-t="matches">⚽ مسابقات</button>
+<button onclick="showPage('ranking',this)" data-t="ranking">🏆 رتبه‌بندی</button>
+<button onclick="showPage('account',this)" data-t="account">👤 حساب</button>
+</nav>
+
+<script>
+
+const translations = {
+
+fa:{
+welcome:"به دنیای فوتبال خوش آمدید 👑",
+welcomeText:"مسابقات فوتبال را دنبال کن و پیش‌بینی کن.",
+seeMatches:"مشاهده مسابقات ⚽",
+yourPoints:"امتیاز حساب شما",
+virtualPoints:"امتیاز مجازی",
+features:"امکانات برنامه",
+f1:"⚽ پیش‌بینی فوتبال",
+f2:"🏆 جدول برترین‌ها",
+f3:"👤 حساب کاربری",
+f4:"🌍 سه زبان مختلف",
+matchesTitle:"⚽ مسابقات فوتبال",
+laliga:"لالیگا اسپانیا",
+premier:"لیگ برتر انگلیس",
+bundesliga:"بوندسلیگا آلمان",
+iranLeague:"لیگ برتر ایران",
+draw:"مساوی",
+demoNotice:"این مسابقات نمونه هستند. پیش‌بینی‌ها فقط برای سرگرمی و با امتیاز مجازی هستند.",
+rankingTitle:"🏆 رتبه‌بندی",
+points:"امتیاز",
+rankingDemo:"رتبه‌بندی فعلاً نمونه است.",
+accountTitle:"👤 حساب کاربری",
+yourName:"نام شما:",
+saveName:"ذخیره نام",
+walletTitle:"💰 کیف پول BNB Chain",
+walletStatus:"وضعیت: متصل نشده",
+walletDisabled:"اتصال کیف پول در نسخه بعدی",
+walletNotice:"هرگز عبارت بازیابی یا کلید خصوصی کیف پول را در برنامه وارد نکنید.",
+prsBalance:"موجودی PRS",
+realBalance:"موجودی واقعی هنوز متصل نشده است.",
+historyTitle:"📜 تاریخچه پیش‌بینی‌ها",
+clearHistory:"پاک کردن تاریخچه",
+home:"🏠 خانه",
+matches:"⚽ مسابقات",
+ranking:"🏆 رتبه‌بندی",
+account:"👤 حساب",
+saved:"نام ذخیره شد.",
+empty:"هنوز پیش‌بینی ثبت نکرده‌اید.",
+historyChoice:"انتخاب شما:",
+historyMatch:"مسابقه:",
+historyDate:"زمان:",
+confirm:"پیش‌بینی شما ذخیره شد!",
+cleared:"تاریخچه پاک شد.",
+namePlaceholder:"نام خود را وارد کنید"
+},
+
+en:{
+welcome:"Welcome to the world of football 👑",
+welcomeText:"Follow football matches and make predictions.",
+seeMatches:"View Matches ⚽",
+yourPoints:"Your Account Points",
+virtualPoints:"Virtual points",
+features:"App Features",
+f1:"⚽ Football predictions",
+f2:"🏆 Leaderboard",
+f3:"👤 User account",
+f4:"🌍 Three languages",
+matchesTitle:"⚽ Football Matches",
+laliga:"Spanish La Liga",
+premier:"English Premier League",
+bundesliga:"German Bundesliga",
+iranLeague:"Iranian Premier League",
+draw:"Draw",
+demoNotice:"These are sample matches. Predictions use virtual points for entertainment only.",
+rankingTitle:"🏆 Leaderboard",
+points:"Points",
+rankingDemo:"Leaderboard is currently a sample.",
+accountTitle:"👤 User Account",
+yourName:"Your name:",
+saveName:"Save Name",
+walletTitle:"💰 BNB Chain Wallet",
+walletStatus:"Status: Not connected",
+walletDisabled:"Wallet connection in a future version",
+walletNotice:"Never enter your recovery phrase or private key in this app.",
+prsBalance:"PRS Balance",
+realBalance:"Real balance is not connected yet.",
+historyTitle:"📜 Prediction History",
+clearHistory:"Clear History",
+home:"🏠 Home",
+matches:"⚽ Matches",
+ranking:"🏆 Ranking",
+account:"👤 Account",
+saved:"Name saved.",
+empty:"No predictions yet.",
+historyChoice:"Your choice:",
+historyMatch:"Match:",
+historyDate:"Date:",
+confirm:"Your prediction was saved!",
+cleared:"History cleared.",
+namePlaceholder:"Enter your name"
+},
+
+ar:{
+welcome:"مرحباً بك في عالم كرة القدم 👑",
+welcomeText:"تابع مباريات كرة القدم وتوقع النتائج.",
+seeMatches:"عرض المباريات ⚽",
+yourPoints:"نقاط حسابك",
+virtualPoints:"نقاط افتراضية",
+features:"مميزات التطبيق",
+f1:"⚽ توقعات كرة القدم",
+f2:"🏆 قائمة المتصدرين",
+f3:"👤 حساب المستخدم",
+f4:"🌍 ثلاث لغات",
+matchesTitle:"⚽ مباريات كرة القدم",
+laliga:"الدوري الإسباني",
+premier:"الدوري الإنجليزي",
+bundesliga:"الدوري الألماني",
+iranLeague:"الدوري الإيراني",
+draw:"تعادل",
+demoNotice:"هذه مباريات تجريبية. التوقعات للترفيه باستخدام نقاط افتراضية فقط.",
+rankingTitle:"🏆 التصنيف",
+points:"نقاط",
+rankingDemo:"التصنيف تجريبي حالياً.",
+accountTitle:"👤 حساب المستخدم",
+yourName:"اسمك:",
+saveName:"حفظ الاسم",
+walletTitle:"💰 محفظة BNB Chain",
+walletStatus:"الحالة: غير متصلة",
+walletDisabled:"ربط المحفظة في إصدار لاحق",
+walletNotice:"لا تدخل عبارة الاسترداد أو المفتاح الخاص في التطبيق أبداً.",
+prsBalance:"رصيد PRS",
+realBalance:"الرصيد الحقيقي غير متصل حتى الآن.",
+historyTitle:"📜 سجل التوقعات",
+clearHistory:"مسح السجل",
+home:"🏠 الرئيسية",
+matches:"⚽ المباريات",
+ranking:"🏆 التصنيف",
+account:"👤 الحساب",
+saved:"تم حفظ الاسم.",
+empty:"لا توجد توقعات بعد.",
+historyChoice:"اختيارك:",
+historyMatch:"المباراة:",
+historyDate:"الوقت:",
+confirm:"تم حفظ توقعك!",
+cleared:"تم مسح السجل.",
+namePlaceholder:"أدخل اسمك"
+}
+
+};
+
+let lang = localStorage.getItem("prs_language") || "fa";
+
+function changeLanguage(value){
+lang=value;
+localStorage.setItem("prs_language",lang);
+applyLanguage();
+}
+
+function applyLanguage(){
+
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="en"?"ltr":"rtl";
+
+document.querySelectorAll("[data-t]").forEach(el=>{
+let key=el.getAttribute("data-t");
+if(translations[lang][key]){
+el.textContent=translations[lang][key];
+}
+});
+
+document.getElementById("language").value=lang;
+document.getElementById("username").placeholder=
+translations[lang].namePlaceholder;
+
+renderHistory();
+}
+
+function getData(){
+return JSON.parse(localStorage.getItem("prs_user_data") || "{}");
+}
+
+function saveData(data){
+localStorage.setItem("prs_user_data",JSON.stringify(data));
+}
+
+function showPage(id,btn){
+
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+
+document.querySelectorAll("nav button").forEach(b=>{
+b.classList.remove("active");
+});
+
+if(btn)btn.classList.add("active");
+
+if(id==="account")renderHistory();
+}
+
+function saveProfile(){
+
+let name=document.getElementById("username").value.trim();
+
+if(!name){
+alert(translations[lang].namePlaceholder);
+return;
+}
+
+let data=getData();
+data.name=name;
+saveData(data);
+
+document.getElementById("rankingName").textContent=name;
+document.getElementById("profileMessage").textContent=
+translations[lang].saved;
+
+}
+
+function predict(btn,choice){
+
+let match=btn.closest(".match");
+let matchName=match.querySelector("h3").textContent;
+
+let options=btn.parentElement.querySelectorAll("button");
+
+options.forEach(b=>b.classList.remove("selected"));
+btn.classList.add("selected");
+
+let data=getData();
+
+if(!data.history)data.history=[];
+
+let existing=data.history.findIndex(x=>x.match===matchName);
+
+let item={
+match:matchName,
+choice:choice,
+date:new Date().toLocaleString()
+};
+
+if(existing>=0){
+data.history[existing]=item;
+}else{
+data.history.unshift(item);
+}
+
+saveData(data);
+
+renderHistory();
+
+alert(translations[lang].confirm);
+
+}
+
+function renderHistory(){
+
+let box=document.getElementById("history");
+if(!box)return;
+
+let data=getData();
+
+if(!data.history || data.history.length===0){
+box.innerHTML="<p class='muted'>"+translations[lang].empty+"</p>";
+return;
+}
+
+box.innerHTML="";
+
+data.history.forEach(item=>{
+
+let div=document.createElement("div");
+div.className="history-item";
+
+let match=document.createElement("p");
+match.textContent=translations[lang].historyMatch+" "+item.match;
+
+let choice=document.createElement("p");
+choice.textContent=translations[lang].historyChoice+" "+item.choice;
+
+let date=document.createElement("small");
+date.className="muted";
+date.textContent=translations[lang].historyDate+" "+item.date;
+
+div.append(match,choice,date);
+box.appendChild(div);
+
+});
+
+}
+
+function clearHistory(){
+
+if(!confirm(translations[lang].clearHistory+"؟"))return;
+
+let data=getData();
+data.history=[];
+saveData(data);
+renderHistory();
+
+}
+
+function loadProfile(){
+
+let data=getData();
+
+if(data.name){
+document.getElementById("username").value=data.name;
+document.getElementById("rankingName").textContent=data.name;
+}
+
+document.getElementById("homePoints").textContent=data.points || 250;
+document.getElementById("rankingPoints").textContent=data.points || 250;
+
+}
+
+applyLanguage();
+loadProfile();
+
+</script>
+
+</body>
+</html>
